@@ -616,10 +616,10 @@
       </div>
     </div>
 
-    <!-- IDm照合表タブ -->
+    <!-- 登録タブ -->
     <div id="tab-users" class="section">
       <div class="large-title-area">
-        <h1 class="large-title">IDm照合表</h1>
+        <h1 class="large-title">登録</h1>
       </div>
 
       <!-- 大きくわかりやすい新規カード登録ボタン -->
@@ -688,7 +688,7 @@
         <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
         </svg>
-        <span class="tab-label">IDm照合表</span>
+        <span class="tab-label">登録</span>
       </button>
     </div>
   </nav>
@@ -725,7 +725,7 @@
       document.getElementById("tab-btn-users").classList.toggle("active", !isLogs);
       document.getElementById("tab-logs").classList.toggle("active", isLogs);
       document.getElementById("tab-users").classList.toggle("active", !isLogs);
-      document.getElementById("nav-title").textContent = isLogs ? "打刻履歴" : "IDm照合表";
+      document.getElementById("nav-title").textContent = isLogs ? "打刻履歴" : "登録";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
