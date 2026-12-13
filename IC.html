@@ -11,6 +11,7 @@
       --ios-bg: #f2f2f7;
       --ios-card: #ffffff;
       --ios-blue: #007aff;
+      --ios-blue-dark: #005ecb;
       --ios-blue-bg: rgba(0, 122, 255, 0.12);
       --ios-green: #34c759;
       --ios-red: #ff3b30;
@@ -37,7 +38,7 @@
       background-color: var(--ios-bg);
       color: var(--ios-label);
       line-height: 1.4;
-      padding-bottom: calc(84px + var(--safe-bottom));
+      padding-bottom: calc(96px + var(--safe-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
@@ -103,19 +104,60 @@
       line-height: 1.15;
     }
 
-    .primary-pill-btn {
+    /* 目立つ大きなカード登録CTAボタン */
+    .enroll-hero-btn {
+      width: 100%;
       border: none;
-      background: var(--ios-blue);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
+      background: linear-gradient(135deg, #0a84ff 0%, #0066dc 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
       cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .primary-pill-btn:active { opacity: 0.75; transform: scale(0.98); }
+    .enroll-hero-btn:active {
+      transform: scale(0.985);
+      box-shadow: 0 3px 10px rgba(0, 122, 255, 0.2);
+    }
+
+    .enroll-hero-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .enroll-hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .enroll-hero-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .enroll-hero-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .enroll-hero-arrow {
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
 
     .live-pill {
       display: inline-flex;
@@ -141,7 +183,7 @@
     .enroll-banner {
       display: none;
       background: #fffbeb;
-      border: 1px solid rgba(255, 149, 0, 0.4);
+      border: 1px solid rgba(255, 149, 0, 0.45);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 12px;
@@ -166,7 +208,7 @@
       font-weight: 400;
       color: var(--ios-secondary-label);
       text-transform: uppercase;
-      padding: 16px 16px 6px;
+      padding: 10px 16px 6px;
       letter-spacing: 0.02em;
     }
 
@@ -328,7 +370,7 @@
     .ios-alert {
       width: 100%;
       max-width: 320px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: saturate(180%) blur(20px);
       border-radius: 14px;
       overflow: hidden;
@@ -360,8 +402,8 @@
 
     .ios-alert-input {
       width: 100%;
-      padding: 8px 10px;
-      font-size: 15px;
+      padding: 9px 11px;
+      font-size: 16px;
       border: 0.5px solid var(--ios-separator);
       border-radius: 8px;
       background: #fff;
@@ -402,14 +444,14 @@
     .ios-alert-btn.confirm { font-weight: 600; }
     .ios-alert-btn:active { background: rgba(0, 0, 0, 0.06); }
 
-    /* iOS Bottom Tab Bar */
+    /* iOS Bottom Tab Bar + 中央クイック登録ボタン */
     .ios-tabbar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(249, 249, 249, 0.88);
+      background: rgba(249, 249, 249, 0.9);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-top: 0.5px solid var(--ios-separator);
@@ -419,8 +461,9 @@
     .tabbar-inner {
       max-width: 640px;
       margin: 0 auto;
-      height: 52px;
+      height: 56px;
       display: flex;
+      align-items: center;
     }
 
     .tab-item {
@@ -440,6 +483,41 @@
     .tab-item.active { color: var(--ios-blue); }
     .tab-icon { width: 24px; height: 24px; }
     .tab-label { font-size: 10px; font-weight: 600; letter-spacing: 0.01em; }
+
+    .tab-center-wrap {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tab-center-fab {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #f9f9f9;
+      background: linear-gradient(135deg, #0a84ff 0%, #0066dc 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -22px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.35);
+      transition: transform 0.12s ease;
+    }
+    .tab-center-fab:active {
+      transform: scale(0.93);
+    }
+
+    .tab-center-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ios-blue);
+      margin-top: 2px;
+    }
 
     .empty-state {
       text-align: center;
@@ -498,7 +576,7 @@
   <div id="enroll-modal" class="ios-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="enroll-modal-title">
     <div class="ios-alert">
       <div class="ios-alert-body">
-        <div class="ios-alert-title" id="enroll-modal-title">カード登録</div>
+        <div class="ios-alert-title" id="enroll-modal-title">新しいカードを登録</div>
         <div class="ios-alert-msg">設定する名前を入力してください<br>（ひらがな・カタカナ・アルファベットのみ）</div>
         <input
           type="text"
@@ -542,8 +620,26 @@
     <div id="tab-users" class="section">
       <div class="large-title-area">
         <h1 class="large-title">IDm照合表</h1>
-        <button class="primary-pill-btn" onclick="openEnrollModal()">＋ カード登録</button>
       </div>
+
+      <!-- 大きくわかりやすい新規カード登録ボタン -->
+      <button type="button" class="enroll-hero-btn" onclick="openEnrollModal()">
+        <div class="enroll-hero-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+            <line x1="12" y1="14" x2="12" y2="16"/>
+            <line x1="11" y1="15" x2="13" y2="15"/>
+          </svg>
+        </div>
+        <div class="enroll-hero-text">
+          <div class="enroll-hero-title">＋ 新しいカードを登録する</div>
+          <div class="enroll-hero-sub">名前を入力してマイコンにタッチ</div>
+        </div>
+        <svg class="enroll-hero-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
 
       <div id="enroll-banner-users" class="enroll-banner">
         <div>
@@ -567,6 +663,7 @@
     </div>
   </main>
 
+  <!-- iOS Bottom Tab Bar -->
   <nav class="ios-tabbar">
     <div class="tabbar-inner">
       <button class="tab-item active" id="tab-btn-logs" onclick="switchTab('logs')">
@@ -575,6 +672,17 @@
         </svg>
         <span class="tab-label">打刻履歴</span>
       </button>
+
+      <!-- 中央の目立つカード登録ボタン -->
+      <div class="tab-center-wrap">
+        <button type="button" class="tab-center-fab" onclick="openEnrollModal()" aria-label="カードを登録">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <span class="tab-center-label">カード登録</span>
+      </div>
 
       <button class="tab-item" id="tab-btn-users" onclick="switchTab('users')">
         <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -597,7 +705,6 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    // ひらがな・カタカナ・アルファベット（半角/全角）のみ許可
     const ALLOWED_NAME_REGEX = /^[ぁ-ゖァ-ヺーa-zA-Zａ-ｚＡ-Ｚ]+$/;
 
     let userMap = {};
@@ -678,7 +785,6 @@
       }
     }
 
-    // マイコン側からの登録要求状態を監視
     db.collection("card_enroll_requests").doc("current").onSnapshot((doc) => {
       const bannerLogs = document.getElementById("enroll-banner-logs");
       const bannerUsers = document.getElementById("enroll-banner-users");
@@ -704,7 +810,6 @@
       }
     });
 
-    // 照合表リアルタイム監視
     db.collection("card_users").onSnapshot((snapshot) => {
       userMap = {};
       allUsers = [];
@@ -722,7 +827,6 @@
       showToast("データの取得に失敗しました");
     });
 
-    // 打刻ログリアルタイム監視
     db.collection("attendance_logs")
       .orderBy("tappedAt", "desc")
       .limit(50)
