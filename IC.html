@@ -17,8 +17,8 @@
       --ios-red-bg: rgba(255, 59, 48, 0.12);
       --ios-orange: #ff9500;
       --ios-label: #000000;
-      --ios-secondary-label: #3c3c4399; /* 60% */
-      --ios-tertiary-label: #3c3c434d;  /* 30% */
+      --ios-secondary-label: #3c3c4399;
+      --ios-tertiary-label: #3c3c434d;
       --ios-separator: #3c3c432e;
       --ios-fill: #7878801f;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -41,7 +41,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* iOS Navigation Bar (Translucent + Blur) */
     .ios-navbar {
       position: sticky;
       top: 0;
@@ -83,7 +82,6 @@
     }
     .navbar-btn:active { opacity: 0.4; }
 
-    /* Container & Large Title */
     .container {
       max-width: 640px;
       margin: 0 auto;
@@ -94,7 +92,8 @@
       padding: 6px 0 14px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
+      gap: 8px;
     }
 
     .large-title {
@@ -103,6 +102,20 @@
       letter-spacing: -0.025em;
       line-height: 1.15;
     }
+
+    .primary-pill-btn {
+      border: none;
+      background: var(--ios-blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+    }
+    .primary-pill-btn:active { opacity: 0.75; transform: scale(0.98); }
 
     .live-pill {
       display: inline-flex;
@@ -114,6 +127,7 @@
       background: var(--ios-fill);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .live-dot {
@@ -124,6 +138,21 @@
       box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.25);
     }
 
+    .enroll-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid rgba(255, 149, 0, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .enroll-banner.active { display: flex; }
+    .enroll-banner-title { font-size: 14px; font-weight: 700; color: #9a3412; }
+    .enroll-banner-sub { font-size: 12px; color: #b45309; margin-top: 2px; }
+
     .section { display: none; }
     .section.active { display: block; animation: fadeIn 0.2s ease; }
 
@@ -132,7 +161,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Section Header */
     .ios-section-header {
       font-size: 13px;
       font-weight: 400;
@@ -142,7 +170,6 @@
       letter-spacing: 0.02em;
     }
 
-    /* iOS Inset Grouped List */
     .ios-group {
       background: var(--ios-card);
       border-radius: 12px;
@@ -169,11 +196,6 @@
       background-color: var(--ios-separator);
     }
 
-    .ios-row.no-icon:not(:last-child)::after {
-      left: 16px;
-    }
-
-    /* Avatar Circle */
     .avatar {
       width: 38px;
       height: 38px;
@@ -213,9 +235,7 @@
       text-overflow: ellipsis;
     }
 
-    .row-title.unregistered {
-      color: var(--ios-red);
-    }
+    .row-title.unregistered { color: var(--ios-red); }
 
     .row-sub {
       font-size: 13px;
@@ -251,7 +271,6 @@
       color: var(--ios-secondary-label);
     }
 
-    /* Badges & Chips */
     .ios-badge {
       font-size: 11px;
       font-weight: 600;
@@ -261,82 +280,6 @@
       color: var(--ios-secondary-label);
     }
 
-    .chip-btn {
-      border: none;
-      background: var(--ios-blue-bg);
-      color: var(--ios-blue);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .chip-btn:active { opacity: 0.6; }
-
-    /* iOS Form Group */
-    .form-row {
-      display: flex;
-      align-items: center;
-      padding: 11px 16px;
-      position: relative;
-      min-height: 46px;
-    }
-
-    .form-row:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      left: 16px;
-      right: 0;
-      bottom: 0;
-      height: 0.5px;
-      background-color: var(--ios-separator);
-    }
-
-    .form-label {
-      width: 96px;
-      font-size: 16px;
-      color: var(--ios-label);
-      flex-shrink: 0;
-    }
-
-    .form-input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-size: 16px;
-      color: var(--ios-label);
-      outline: none;
-      width: 100%;
-    }
-
-    .form-input::placeholder {
-      color: var(--ios-tertiary-label);
-    }
-
-    .form-input:read-only {
-      color: var(--ios-secondary-label);
-    }
-
-    .action-row-btn {
-      width: 100%;
-      border: none;
-      background: var(--ios-card);
-      color: var(--ios-blue);
-      font-size: 16px;
-      font-weight: 600;
-      padding: 13px 16px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .action-row-btn:active { background: #e5e5ea; }
-
-    .action-row-btn.cancel {
-      color: var(--ios-red);
-      font-weight: 400;
-      border-top: 0.5px solid var(--ios-separator);
-    }
-
-    /* Search Bar */
     .search-box {
       background: var(--ios-fill);
       border-radius: 10px;
@@ -354,11 +297,7 @@
       outline: none;
     }
 
-    /* User Actions */
-    .icon-btn-group {
-      display: flex;
-      gap: 8px;
-    }
+    .icon-btn-group { display: flex; gap: 8px; }
 
     .pill-action {
       border: none;
@@ -368,15 +307,100 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .pill-edit {
-      background: var(--ios-fill);
-      color: var(--ios-blue);
-    }
-    .pill-delete {
-      background: var(--ios-red-bg);
-      color: var(--ios-red);
-    }
+    .pill-edit { background: var(--ios-fill); color: var(--ios-blue); }
+    .pill-delete { background: var(--ios-red-bg); color: var(--ios-red); }
     .pill-action:active { opacity: 0.6; }
+
+    /* iOS Modal Dialog */
+    .ios-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+    .ios-modal-backdrop.show { display: flex; }
+
+    .ios-alert {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      animation: alertPop 0.18s ease-out;
+    }
+
+    @keyframes alertPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .ios-alert-body {
+      padding: 18px 16px 14px;
+      text-align: center;
+    }
+
+    .ios-alert-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .ios-alert-msg {
+      font-size: 13px;
+      color: var(--ios-secondary-label);
+      margin-bottom: 12px;
+    }
+
+    .ios-alert-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 15px;
+      border: 0.5px solid var(--ios-separator);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ios-label);
+      outline: none;
+    }
+    .ios-alert-input:focus {
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2);
+    }
+
+    .ios-alert-error {
+      font-size: 12px;
+      color: var(--ios-red);
+      margin-top: 8px;
+      min-height: 16px;
+      text-align: left;
+    }
+
+    .ios-alert-actions {
+      display: flex;
+      border-top: 0.5px solid var(--ios-separator);
+    }
+
+    .ios-alert-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      font-size: 17px;
+      color: var(--ios-blue);
+      cursor: pointer;
+    }
+    .ios-alert-btn:not(:last-child) {
+      border-right: 0.5px solid var(--ios-separator);
+    }
+    .ios-alert-btn.cancel { font-weight: 400; }
+    .ios-alert-btn.confirm { font-weight: 600; }
+    .ios-alert-btn:active { background: rgba(0, 0, 0, 0.06); }
 
     /* iOS Bottom Tab Bar */
     .ios-tabbar {
@@ -413,22 +437,10 @@
       padding-top: 4px;
     }
 
-    .tab-item.active {
-      color: var(--ios-blue);
-    }
+    .tab-item.active { color: var(--ios-blue); }
+    .tab-icon { width: 24px; height: 24px; }
+    .tab-label { font-size: 10px; font-weight: 600; letter-spacing: 0.01em; }
 
-    .tab-icon {
-      width: 24px;
-      height: 24px;
-    }
-
-    .tab-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
-    /* Empty State */
     .empty-state {
       text-align: center;
       padding: 48px 20px;
@@ -436,7 +448,6 @@
       font-size: 15px;
     }
 
-    /* iOS Toast Notification */
     .ios-toast {
       position: fixed;
       top: calc(56px + var(--safe-top));
@@ -452,7 +463,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-      z-index: 200;
+      z-index: 400;
       white-space: nowrap;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
     }
@@ -464,7 +475,6 @@
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
   <header class="ios-navbar">
     <div class="navbar-inner">
       <span style="width: 60px;"></span>
@@ -482,15 +492,44 @@
     </div>
   </header>
 
-  <!-- Toast -->
   <div id="toast" class="ios-toast">保存しました</div>
 
+  <!-- カード登録用ダイアログ -->
+  <div id="enroll-modal" class="ios-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="enroll-modal-title">
+    <div class="ios-alert">
+      <div class="ios-alert-body">
+        <div class="ios-alert-title" id="enroll-modal-title">カード登録</div>
+        <div class="ios-alert-msg">設定する名前を入力してください<br>（ひらがな・カタカナ・アルファベットのみ）</div>
+        <input
+          type="text"
+          id="enroll-name-input"
+          class="ios-alert-input"
+          placeholder="例: やまだたろう / ヤマダ / Taro"
+          autocomplete="off"
+        />
+        <div id="enroll-error" class="ios-alert-error"></div>
+      </div>
+      <div class="ios-alert-actions">
+        <button type="button" class="ios-alert-btn cancel" onclick="closeEnrollModal()">キャンセル</button>
+        <button type="button" class="ios-alert-btn confirm" onclick="confirmEnrollRequest()">決定</button>
+      </div>
+    </div>
+  </div>
+
   <main class="container">
-    <!-- ==================== 打刻履歴タブ ==================== -->
+    <!-- 打刻履歴タブ -->
     <div id="tab-logs" class="section active">
       <div class="large-title-area">
         <h1 class="large-title">打刻履歴</h1>
         <span class="live-pill"><span class="live-dot"></span>リアルタイム同期</span>
+      </div>
+
+      <div id="enroll-banner-logs" class="enroll-banner">
+        <div>
+          <div class="enroll-banner-title" id="banner-title-logs">カード登録待ち</div>
+          <div class="enroll-banner-sub">マイコンにカードをタッチしてください</div>
+        </div>
+        <button class="pill-action pill-delete" onclick="cancelEnrollRequest()">取消</button>
       </div>
 
       <div class="ios-section-header">最新 50 件の履歴</div>
@@ -499,30 +538,22 @@
       </div>
     </div>
 
-    <!-- ==================== IDm照合表タブ ==================== -->
+    <!-- IDm照合表タブ -->
     <div id="tab-users" class="section">
       <div class="large-title-area">
         <h1 class="large-title">IDm照合表</h1>
-        <span class="live-pill" id="user-count-pill">0 件</span>
+        <button class="primary-pill-btn" onclick="openEnrollModal()">＋ カード登録</button>
       </div>
 
-      <!-- 登録・編集フォーム -->
-      <div class="ios-section-header" id="form-header">新規カード登録</div>
-      <div class="ios-group">
-        <div class="form-row">
-          <label class="form-label" for="input-idm">カードID</label>
-          <input type="text" class="form-input mono" id="input-idm" placeholder="16桁英数字 (例: 010101...)" maxlength="16" autocapitalize="characters" />
+      <div id="enroll-banner-users" class="enroll-banner">
+        <div>
+          <div class="enroll-banner-title" id="banner-title-users">カード登録待ち</div>
+          <div class="enroll-banner-sub">マイコンにカードをタッチしてください</div>
         </div>
-        <div class="form-row">
-          <label class="form-label" for="input-name">氏名</label>
-          <input type="text" class="form-input" id="input-name" placeholder="例: 山田 太郎" />
-        </div>
-        <button class="action-row-btn" id="save-btn" onclick="saveUser()">登録する</button>
-        <button class="action-row-btn cancel" id="cancel-edit-btn" style="display:none;" onclick="resetForm()">編集をキャンセル</button>
+        <button class="pill-action pill-delete" onclick="cancelEnrollRequest()">取消</button>
       </div>
 
-      <!-- 登録済み一覧 -->
-      <div class="ios-section-header">登録済みメンバー</div>
+      <div class="ios-section-header">登録済みメンバー (<span id="user-count-text">0</span>件)</div>
       <div class="search-box">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -536,7 +567,6 @@
     </div>
   </main>
 
-  <!-- iOS Bottom Tab Bar -->
   <nav class="ios-tabbar">
     <div class="tabbar-inner">
       <button class="tab-item active" id="tab-btn-logs" onclick="switchTab('logs')">
@@ -555,7 +585,6 @@
     </div>
   </nav>
 
-  <!-- Firebase SDK (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
@@ -568,15 +597,19 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
+    // ひらがな・カタカナ・アルファベット（半角/全角）のみ許可
+    const ALLOWED_NAME_REGEX = /^[ぁ-ゖァ-ヺーa-zA-Zａ-ｚＡ-Ｚ]+$/;
+
     let userMap = {};
     let allUsers = [];
     let cachedLogs = [];
+    let lastNotifiedCompletedAt = null;
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
+      setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
     function switchTab(tab) {
@@ -589,6 +622,88 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function openEnrollModal() {
+      document.getElementById("enroll-name-input").value = "";
+      document.getElementById("enroll-error").textContent = "";
+      document.getElementById("enroll-modal").classList.add("show");
+      setTimeout(() => document.getElementById("enroll-name-input").focus(), 100);
+    }
+
+    function closeEnrollModal() {
+      document.getElementById("enroll-modal").classList.remove("show");
+    }
+
+    async function confirmEnrollRequest() {
+      const input = document.getElementById("enroll-name-input");
+      const errEl = document.getElementById("enroll-error");
+      const name = input.value.trim();
+
+      if (!name) {
+        errEl.textContent = "名前を入力してください。";
+        return;
+      }
+      if (!ALLOWED_NAME_REGEX.test(name)) {
+        errEl.textContent = "ひらがな・カタカナ・アルファベットのみ使用できます。";
+        return;
+      }
+
+      errEl.textContent = "";
+      try {
+        await db.collection("card_enroll_requests").doc("current").set({
+          status: "waiting",
+          name: name,
+          idm: "",
+          requestedAt: new Date().toISOString()
+        });
+        closeEnrollModal();
+        showToast(`「${name}」のカード登録をマイコンへ送信しました`);
+      } catch (e) {
+        console.error(e);
+        errEl.textContent = "送信に失敗しました: " + e.message;
+      }
+    }
+
+    async function cancelEnrollRequest() {
+      try {
+        await db.collection("card_enroll_requests").doc("current").set({
+          status: "cancelled",
+          name: "",
+          idm: "",
+          updatedAt: new Date().toISOString()
+        });
+        showToast("カード登録待ちをキャンセルしました");
+      } catch (e) {
+        console.error(e);
+        showToast("キャンセルに失敗しました");
+      }
+    }
+
+    // マイコン側からの登録要求状態を監視
+    db.collection("card_enroll_requests").doc("current").onSnapshot((doc) => {
+      const bannerLogs = document.getElementById("enroll-banner-logs");
+      const bannerUsers = document.getElementById("enroll-banner-users");
+      if (!doc.exists) {
+        bannerLogs.classList.remove("active");
+        bannerUsers.classList.remove("active");
+        return;
+      }
+      const data = doc.data() || {};
+      if (data.status === "waiting" && data.name) {
+        const msg = `登録中: ${data.name}（タッチ待機中）`;
+        document.getElementById("banner-title-logs").textContent = msg;
+        document.getElementById("banner-title-users").textContent = msg;
+        bannerLogs.classList.add("active");
+        bannerUsers.classList.add("active");
+      } else {
+        bannerLogs.classList.remove("active");
+        bannerUsers.classList.remove("active");
+        if (data.status === "completed" && data.completedAt && data.completedAt !== lastNotifiedCompletedAt) {
+          lastNotifiedCompletedAt = data.completedAt;
+          showToast(`カード登録完了: ${data.name || ""} (${data.idm || ""})`);
+        }
+      }
+    });
+
     // 照合表リアルタイム監視
     db.collection("card_users").onSnapshot((snapshot) => {
       userMap = {};
@@ -599,7 +714,7 @@
         allUsers.push({ idm: doc.id, name: data.name || "" });
       });
       allUsers.sort((a, b) => a.name.localeCompare(b.name, "ja"));
-      document.getElementById("user-count-pill").textContent = `${allUsers.length} 件`;
+      document.getElementById("user-count-text").textContent = allUsers.length;
       filterUsers();
       renderCachedLogs();
     }, (err) => {
@@ -641,9 +756,6 @@
         const isRegistered = Boolean(resolvedName);
         const avatarChar = isRegistered ? resolvedName.trim().charAt(0) : "?";
         const { date, time } = formatTimeParts(log.tappedAt);
-        const balanceText = log.balance !== undefined && log.balance !== null
-          ? `残高 ¥${Number(log.balance).toLocaleString()}`
-          : "";
 
         return `
           <div class="ios-row">
@@ -657,13 +769,11 @@
               </div>
               <div class="row-sub">
                 <span class="mono">${escapeHtml(idm)}</span>
-                ${balanceText ? `<span>・${escapeHtml(balanceText)}</span>` : ''}
               </div>
             </div>
             <div class="row-right">
               <span class="log-time-main">${escapeHtml(time)}</span>
               ${date ? `<span class="log-date-sub">${escapeHtml(date)}</span>` : ''}
-              ${!userMap[idm] ? `<button class="chip-btn" onclick="quickRegister('${escapeHtml(idm)}')">＋ 名前登録</button>` : ''}
             </div>
           </div>
         `;
@@ -695,65 +805,11 @@
               <div class="row-sub"><span class="mono">${escapeHtml(u.idm)}</span></div>
             </div>
             <div class="icon-btn-group">
-              <button class="pill-action pill-edit" onclick="editUser('${escapeHtml(u.idm)}', '${escapeHtml(u.name)}')">編集</button>
               <button class="pill-action pill-delete" onclick="deleteUser('${escapeHtml(u.idm)}', '${escapeHtml(u.name)}')">削除</button>
             </div>
           </div>
         `;
       }).join("");
-    }
-
-    async function saveUser() {
-      const idmInput = document.getElementById("input-idm");
-      const nameInput = document.getElementById("input-name");
-      const idm = idmInput.value.trim().toUpperCase();
-      const name = nameInput.value.trim();
-
-      if (!idm || !name) {
-        showToast("カードIDと氏名を入力してください");
-        return;
-      }
-
-      try {
-        await db.collection("card_users").doc(idm).set({
-          name: name,
-          updatedAt: new Date().toISOString()
-        });
-        showToast("保存しました");
-        resetForm();
-      } catch (e) {
-        console.error(e);
-        alert("保存に失敗しました: " + e.message);
-      }
-    }
-
-    function editUser(idm, name) {
-      document.getElementById("form-header").textContent = "登録内容の編集";
-      document.getElementById("save-btn").textContent = "変更を保存";
-      const idmInput = document.getElementById("input-idm");
-      idmInput.value = idm;
-      idmInput.readOnly = true;
-      document.getElementById("input-name").value = name;
-      document.getElementById("cancel-edit-btn").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      document.getElementById("input-name").focus();
-    }
-
-    function quickRegister(idm) {
-      switchTab("users");
-      resetForm();
-      document.getElementById("input-idm").value = idm;
-      setTimeout(() => document.getElementById("input-name").focus(), 200);
-    }
-
-    function resetForm() {
-      document.getElementById("form-header").textContent = "新規カード登録";
-      document.getElementById("save-btn").textContent = "登録する";
-      const idmInput = document.getElementById("input-idm");
-      idmInput.value = "";
-      idmInput.readOnly = false;
-      document.getElementById("input-name").value = "";
-      document.getElementById("cancel-edit-btn").style.display = "none";
     }
 
     async function deleteUser(idm, name) {
